@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopNova — Premium Shopping Experience</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- ===== PRELOADER ===== -->
+    <div id="preloader" class="preloader">
+        <div class="preloader-inner">
+            <div class="preloader-ring"></div>
+            <div class="preloader-ring"></div>
+            <div class="preloader-ring"></div>
+            <div class="preloader-logo">SN</div>
+        </div>
+        <p class="preloader-text">Curating your experience...</p>
+    </div>
+
+    <!-- ===== CURSOR FOLLOWER ===== -->
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-ring" id="cursor-ring"></div>
+
+    <!-- ===== TOAST CONTAINER ===== -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- ===== OTP MODAL ===== -->
+    <div id="otp-modal" class="modal-backdrop hide">
+        <div class="modal-glass">
+            <button class="modal-x" onclick="closeModal('otp-modal')">&times;</button>
+            <div class="modal-icon pulse-icon"><i class="fas fa-fingerprint"></i></div>
+            <h2>Verify Identity</h2>
+            <p class="modal-sub">Enter the 6-digit code sent to your email &amp; phone</p>
+            <div class="otp-demo-box" id="otp-demo"></div>
+            <div class="otp-grid">
+                <input type="text" maxlength="1" class="otp-cell" data-idx="0">
+                <input type="text" maxlength="1" class="otp-cell" data-idx="1">
+                <input type="text" maxlength="1" class="otp-cell" data-idx="2">
+                <span class="otp-dash">—</span>
+                <input type="text" maxlength="1" class="otp-cell" data-idx="3">
+                <input type="text" maxlength="1" class="otp-cell" data-idx="4">
+                <input type="text" maxlength="1" class="otp-cell" data-idx="5">
+            </div>
+            <button class="btn-nova btn-nova-primary w-full" onclick="verifyOTP()"><i class="fas fa-check-circle"></i> Verify Code</button>
+            <button class="btn-nova btn-nova-ghost w-full" onclick="resendOTP()"><i class="fas fa-redo"></i> Resend Code</button>
+        </div>
+    </div>
+
+    <!-- ===== COUPON MODAL ===== -->
+    <div id="coupon-modal" class="modal-backdrop hide">
+        <div class="modal-glass">
+            <button class="modal-x" onclick="closeModal('coupon-modal')">&times;</button>
+            <div class="modal-icon" style="background:linear-gradient(135deg,#f59e0b,#ef4444)"><i class="fas fa-percent"></i></div>
+            <h2>Apply Coupon</h2>
+            <p class="modal-sub">Enter a promo code to get a discount</p>
+            <div class="coupon-chips">
+                <span class="chip" onclick="document.getElementById('coupon-field').value='SAVE10'">SAVE10</span>
+                <span class="chip" onclick="document.getElementById('coupon-field').value='SAVE20'">SAVE20</span>
+                <span class="chip" onclick="document.getElementById('coupon-field').value='SAVE30'">SAVE30</span>
+                <span class="chip" onclick="document.getElementById('coupon-field').value='WELCOME'">WELCOME</span>
+            </div>
+            <input type="text" id="coupon-field" class="nova-input coupon-input" placeholder="ENTER CODE" autocomplete="off">
+            <button class="btn-nova btn-nova-primary w-full" onclick="applyCoupon()" style="margin-top:12px"><i class="fas fa-tag"></i> Apply Coupon</button>
+        </div>
+    </div>
+
+    <!-- ===== ORDER SUCCESS MODAL ===== -->
+    <div id="order-modal" class="modal-backdrop hide">
+        <div class="modal-glass">
+            <div class="confetti-burst" id="confetti"></div>
+            <div class="order-check"><i class="fas fa-check"></i></div>
+            <h2>Order Confirmed!</h2>
+            <p class="modal-sub">Your order has been placed and is being prepared.</p>
+            <div id="order-receipt"></div>
+            <button class="btn-nova btn-nova-primary w-full" onclick="closeModal('order-modal');navigateTo('home')"><i class="fas fa-home"></i> Back to Home</button>
+        </div>
+    </div>
+
+    <!-- ===== SIDEBAR NAV (MOBILE) ===== -->
+    <div class="sidebar-overlay hide" id="sidebar-overlay" onclick="closeSidebar()"></div>
+    <aside class="sidebar hide" id="sidebar">
+        <div class="sidebar-header">
+            <a href="#" class="brand" onclick="navigateTo('home');closeSidebar()">
+                <span class="brand-icon">SN</span> Shop<span class="brand-accent">Nova</span>
+            </a>
+            <button class="sidebar-close" onclick="closeSidebar()"><i class="fas fa-times"></i></button>
+        </div>
+        <nav class="sidebar-nav" id="sidebar-nav"></nav>
+        <div class="sidebar-footer">
+            <button class="theme-btn" onclick="toggleTheme()">
+                <i class="fas fa-moon" id="sidebar-theme-icon"></i>
+                <span id="sidebar-theme-text">Dark Mode</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ===== TOP NAVBAR ===== -->
+    <header class="topbar" id="topbar">
+        <div class="topbar-inner">
+            <button class="hamburger" id="hamburger" onclick="openSidebar()">
+                <span></span><span></span><span></span>
+            </button>
+            <a href="#" class="brand" onclick="navigateTo('home')">
+                <span class="brand-icon">SG</span> Shop<span class="brand-accent">Nova</span>
+            </a>
+            <nav class="topbar-links" id="topbar-links">
+                <a href="#" class="tb-link active" data-page="home" onclick="navigateTo('home')">Home</a>
+                <a href="#" class="tb-link" data-page="products" onclick="navigateTo('products')">Products</a>
+                <a href="#" class="tb-link" data-page="electronics" onclick="navigateTo('electronics')">Electronics</a>
+                <a href="#" class="tb-link" data-page="contact" onclick="navigateTo('contact')">Contact</a>
+            </nav>
+            <div class="topbar-actions">
+                <div class="search-capsule" id="search-capsule">
+                    <input type="text" id="search-box" placeholder="Search products..." oninput="handleSearch(this.value)">
+                    <i class="fas fa-search"></i>
+                </div>
+                <button class="icon-btn" onclick="toggleTheme()" id="theme-btn-desktop" aria-label="Toggle theme">
+                    <i class="fas fa-moon" id="desktop-theme-icon"></i>
+                </button>
+                <button class="icon-btn cart-btn" onclick="navigateTo('cart')" aria-label="Cart">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count" id="cart-count">0</span>
+                </button>
+                <div class="user-area" id="user-area">
+                    <button class="icon-btn" onclick="navigateTo('login')" aria-label="Login"><i class="fas fa-user"></i></button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== MAIN ===== -->
+    <main id="app"></main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="nova-footer">
+        <div class="footer-wave">
+            <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+                <path d="M0,40 C360,100 720,0 1080,60 C1260,90 1380,30 1440,50 L1440,100 L0,100Z" fill="var(--bg-primary)"></path>
+            </svg>
+        </div>
+        <div class="footer-body">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="brand footer-brand">
+                        <span class="brand-icon">SN</span> Shop<span class="brand-accent">Nova</span>
+                    </div>
+                    <p>Your gateway to premium products. Curated with care, delivered with love.</p>
+                    <div class="footer-socials">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Shop</h4>
+                    <a href="#" onclick="navigateTo('products')">All Products</a>
+                    <a href="#" onclick="navigateTo('electronics')">Electronics</a>
+                    <a href="#" onclick="navigateTo('cart')">My Cart</a>
+                    <a href="#">Deals</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Help</h4>
+                    <a href="#">FAQ</a>
+                    <a href="#">Shipping</a>
+                    <a href="#">Returns</a>
+                    <a href="#" onclick="navigateTo('contact')">Contact</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Newsletter</h4>
+                    <p>Get 10% off your first order.</p>
+                    <div class="footer-newsletter">
+                        <input type="email" placeholder="you@email.com" id="footer-email">
+                        <button onclick="subscribeNL()"><i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2024 ShopNova. Crafted with <i class="fas fa-heart beat"></i></span>
+                <span>All rights reserved.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
